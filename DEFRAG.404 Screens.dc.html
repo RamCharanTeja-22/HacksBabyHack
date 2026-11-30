@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/styles.css">
+<script src="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--color-bg,#f3f2f2)}a{color:var(--color-accent-700,#a8200b)}a:hover{color:var(--color-accent,#ec3013)}</style>
+</helmet>
+<div style="padding:80px;display:flex;flex-direction:column;gap:96px;background:var(--color-bg,#f3f2f2);color:var(--color-text,#201e1d);font-family:var(--font-heading,'Archivo',sans-serif);width:max-content">
+  <div style="border-bottom:2px solid var(--color-text,#201e1d);padding-bottom:24px;font-size:48px;font-weight:700">DEFRAG.404 — screens · 1440 / 360</div>
+  <sc-for list="{{ screens }}" as="s" hint-placeholder-count="5">
+    <section data-screen-label="{{ s.n }} {{ s.label }}" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;gap:16px;align-items:baseline;border-bottom:2px solid var(--color-text,#201e1d);padding-bottom:12px;font-size:32px;font-weight:700"><span style="color:var(--color-accent,#ec3013)">{{ s.n }}</span>{{ s.label }}</div>
+      <div style="display:flex;gap:64px;align-items:flex-start">
+        <sc-if value="{{ s.isD }}" hint-placeholder-val="{{ true }}">
+        <div style="width:1440px;flex:none"><dc-import name="Defrag" screen="{{ s.key }}" frozen="1" min-height="900px" hint-size="1440px,900px"></dc-import></div>
+        <div style="width:360px;flex:none"><dc-import name="Defrag" screen="{{ s.key }}" frozen="1" mobile="1" min-height="780px" hint-size="360px,780px"></dc-import></div>
+        </sc-if>
+        <sc-if value="{{ s.isA }}" hint-placeholder-val="{{ false }}">
+        <div style="width:1440px;flex:none"><dc-import name="Archive" frozen="1" min-height="900px" hint-size="1440px,900px"></dc-import></div>
+        <div style="width:360px;flex:none"><dc-import name="Archive" frozen="1" mobile="1" min-height="780px" hint-size="360px,780px"></dc-import></div>
+        </sc-if>
+        <sc-if value="{{ s.isB }}" hint-placeholder-val="{{ false }}">
+        <div style="width:1440px;flex:none"><dc-import name="About" frozen="1" min-height="900px" hint-size="1440px,900px"></dc-import></div>
+        <div style="width:360px;flex:none"><dc-import name="About" frozen="1" mobile="1" min-height="780px" hint-size="360px,780px"></dc-import></div>
+        </sc-if>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic{
+  renderVals(){return {screens:[['01','BOOT','boot'],['02','ERROR','error'],['03','DEFRAG','defrag'],['04','RECOVERED','recovered'],['05','HOME','home'],['06','ARCHIVE','archive','Archive'],['07','ABOUT','about','About']].map(([n,label,key,dc])=>({n,label,key,isD:!dc,isA:dc==='Archive',isB:dc==='About'}))}}
+}
+</script>
+</body>
+</html>

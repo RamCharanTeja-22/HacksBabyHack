@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/styles.css">
+<script src="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+body{margin:0;background:#1a1a16}
+a{color:#ffcf7b}a:hover{color:#9dff7a}
+@keyframes dfblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
+</helmet>
+<div style="container-type:inline-size;width:100%">
+<div style="min-height:{{ minH }};display:flex;flex-direction:column;background:#1a1a16;color:#ffcf7b;font-family:'VT323',ui-monospace,monospace;font-size:clamp(21px,1.75cqw,26px);line-height:1.25;text-shadow:0 0 6px rgba(255,207,123,.28);box-sizing:border-box;border:2px solid #666258">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px clamp(14px,3.3cqw,48px);border-bottom:2px solid #666258">
+  <div style="flex:1 1 auto;font-size:1.5em;letter-spacing:.04em">DEFRAG.404</div>
+  <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;background:#ffcf7b;color:#1a1a16;border:2px solid #ffcf7b;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer;text-shadow:none" style-hover="background:#1a1a16;color:#ffcf7b" style-focus="outline:2px solid #9dff7a;outline-offset:2px">
+    <span style="background:#1a1a16;color:#ffcf7b;padding:0 6px">[H]</span>Home
+  </button>
+  <button onClick="{{ toggleSound }}" aria-pressed="{{ soundOn }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:transparent;color:#ffcf7b;border:2px solid #666258;border-radius:0;font:inherit;font-size:.85em;cursor:pointer" style-hover="border-color:#ffcf7b" style-focus="outline:2px solid #9dff7a;outline-offset:2px">
+    <span style="color:#1a1a16;background:#ffcf7b;padding:0 4px;text-shadow:none">[S]</span>{{ soundLabel }}
+  </button>
+</header>
+
+<main style="flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:36px 56px;padding:clamp(20px,3.3cqw,48px) clamp(14px,3.3cqw,48px)">
+<section style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<sc-if value="{{ isBoot }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:900px">
+    <sc-for list="{{ bootLines }}" as="l" hint-placeholder-count="6">
+      <div style="display:flex;gap:16px;border-bottom:2px solid #2c2b26;padding:4px 0">
+        <span style="flex:1;min-width:0;overflow-wrap:anywhere">{{ l.t }}</span>
+        <span style="color:{{ l.c }};text-shadow:none">{{ l.s }}</span>
+      </div>
+    </sc-for>
+    <div style="padding-top:8px">C:\&gt; <span style="display:inline-block;width:.6em;height:1em;background:#ffcf7b;vertical-align:-.15em;animation:dfblink 1s steps(1) infinite"></span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <button onClick="{{ goError }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;border-radius:0;font:inherit;cursor:pointer" style-hover="background:#ffcf7b;color:#1a1a16" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[Esc]</span>Skip</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ true }}">
+  <div style="align-self:flex-start;background:var(--color-accent,#ec3013);color:#1a1a16;padding:2px 10px;text-shadow:none">ERROR 404</div>
+  <div style="font-size:clamp(30px,3.6cqw,56px);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance">C:\DEEP\LOST\PAGE.HTM<br><span style="color:var(--color-accent,#ec3013);text-shadow:none">— FILE NOT FOUND</span></div>
+  <p style="margin:0;max-width:30ch;text-wrap:pretty">This page has been moved or deleted, but its pieces are still on the disk.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+    <button onClick="{{ goDefrag }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:#ffcf7b;color:#1a1a16;border:2px solid #ffcf7b;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer;text-shadow:none" style-hover="background:#1a1a16;color:#ffcf7b" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#1a1a16;color:#ffcf7b;padding:0 6px">[D]</span>Defragment</button>
+    <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer" style-hover="background:#ffcf7b;color:#1a1a16" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[H]</span>Home</button>
+    <button onClick="{{ goBack }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer" style-hover="background:#ffcf7b;color:#1a1a16" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[B]</span>Back</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isDefrag }}" hint-placeholder-val="{{ false }}">
+  <div style="align-self:flex-start;border:2px solid #ffcf7b;padding:0 10px">DEFRAGMENTING DRIVE C:</div>
+  <div style="font-size:clamp(30px,3.6cqw,56px);line-height:1.05">Reassembling PAGE.HTM</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="border:2px solid #ffcf7b;height:34px;padding:3px;box-sizing:border-box"><div style="height:100%;width:{{ pctW }};background:#ffcf7b"></div></div>
+    <div style="display:flex;justify-content:space-between;gap:12px"><span>{{ pct }}% COMPLETE</span><span>CLUSTER {{ cluster }}/240</span></div>
+  </div>
+  <div style="border-top:2px solid #666258;border-bottom:2px solid #666258;padding:10px 0">&gt; {{ moveLine }} <span style="display:inline-block;width:.6em;height:1em;background:#ffcf7b;vertical-align:-.15em;animation:dfblink 1s steps(1) infinite"></span></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <button onClick="{{ goError }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer" style-hover="background:#ffcf7b;color:#1a1a16" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[Esc]</span>Cancel</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}">
+  <div style="align-self:flex-start;background:#9dff7a;color:#1a1a16;padding:2px 10px;text-shadow:none">DEFRAG COMPLETE</div>
+  <div style="font-size:clamp(40px,5cqw,80px);line-height:1;color:#9dff7a;text-shadow:0 0 8px rgba(157,255,122,.35)">/ARCHIVE</div>
+  <p style="margin:0;max-width:30ch;text-wrap:pretty">The page you were looking for now lives in the archive.</p>
+  <button onClick="{{ openArchive }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:#9dff7a;color:#1a1a16;border:2px solid #9dff7a;border-radius:0;font:inherit;font-size:1.1em;cursor:pointer;text-shadow:none" style-hover="background:#1a1a16;color:#9dff7a" style-focus="outline:2px solid #ffcf7b;outline-offset:2px"><span style="background:#1a1a16;color:#9dff7a;padding:0 6px">[Enter]</span>Open /archive</button>
+  <div style="display:flex;flex-direction:column;padding-top:8px">
+    <div style="padding-bottom:6px">OTHER PAGES</div>
+    <a href="#home" onClick="{{ goHome }}" style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:2px solid #666258;text-decoration:none;min-height:44px;box-sizing:border-box" style-hover="color:#9dff7a"><span>/</span><span>Home</span></a>
+    <a href="About.dc.html" style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:2px solid #666258;border-bottom:2px solid #666258;text-decoration:none;min-height:44px;box-sizing:border-box" style-hover="color:#9dff7a"><span>/about</span><span>About</span></a>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+  <div style="font-size:clamp(30px,3.6cqw,56px);line-height:1.05">C:\&gt; DIR</div>
+  <div style="display:flex;flex-direction:column;max-width:900px;border-top:2px solid #ffcf7b">
+    <a href="Archive.dc.html" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;padding:8px 12px;border-bottom:2px solid #666258;text-decoration:none;font-size:1.2em" style-hover="background:#ffcf7b;color:#1a1a16;text-shadow:none"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[1]</span><span>ARCHIVE  &lt;DIR&gt;</span><span>/archive</span></a>
+    <a href="About.dc.html" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;padding:8px 12px;border-bottom:2px solid #666258;text-decoration:none;font-size:1.2em" style-hover="background:#ffcf7b;color:#1a1a16;text-shadow:none"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[2]</span><span>ABOUT.TXT</span><span>/about</span></a>
+  </div>
+  <div>C:\&gt; <span style="display:inline-block;width:.6em;height:1em;background:#ffcf7b;vertical-align:-.15em;animation:dfblink 1s steps(1) infinite"></span></div>
+</sc-if>
+
+</section>
+
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<section style="flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:16px">
+  <div style="display:grid;grid-template-columns:{{ cols }};gap:3px">
+    <sc-for list="{{ cells }}" as="c" hint-placeholder-count="240">
+      <div style="aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{{ c.bg }};border:{{ c.b }};color:#1a1a16;font-size:{{ cellFont }};line-height:1;text-shadow:none">{{ c.ch }}</div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+    <sc-for list="{{ legend }}" as="g" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:18px;height:18px;box-sizing:border-box;background:{{ g.bg }};border:{{ g.b }}"></span>{{ g.t }}</div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+</main>
+
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px clamp(14px,3.3cqw,48px);border-top:2px solid #666258;font-size:.9em">
+  <span>{{ status }}</span>
+</footer>
+</div>
+</div>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1a1a16"/><text x="50" y="62" font-family="monospace" font-size="30" fill="#ffcf7b" text-anchor="middle">404</text></svg></template></x-dc>
+<script type="text/x-dc" data-dc-script>
+const AMB='#ffcf7b',BG='#1a1a16',GRY='#666258',GRN='#9dff7a',RED='var(--color-accent,#ec3013)',USED='color-mix(in oklch,#ffcf7b 40%,#1a1a16)';
+const WORD='/ARCHIVE',N=240;
+const BOOT=[['DEFRAG.404 BIOS v1.04  (C) 1991',''],['CPU 80486DX 33 MHZ','OK'],['MEMORY TEST 640K BASE','OK'],['MEMORY TEST 3072K EXTENDED','OK'],['DRIVE A: 1.44 MB FLOPPY','OK'],['DRIVE C: 40 MB FIXED DISK','OK'],['MOUNTING DRIVE C:','OK'],['OPENING C:\\DEEP\\LOST\\PAGE.HTM','NOT FOUND']];
+const STATUS={boot:'BOOTING · PRESS [ESC] TO SKIP',error:'8 FRAGMENTS OF PAGE.HTM FOUND ON DRIVE C:',defrag:'DEFRAGMENTING · DO NOT TURN OFF YOUR COMPUTER',recovered:'PAGE.HTM RELOCATED TO /ARCHIVE',home:'READY'};
+function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
+class Component extends DCLogic{
+  state={screen:this.props.screen||'boot',k:0,boot:0,sound:true,w:1440};
+  componentDidMount(){
+    if(this.props.frozen)return;
+    this.kh=e=>this.key(e);this.rh=()=>this.setState({w:window.innerWidth});
+    addEventListener('keydown',this.kh);addEventListener('resize',this.rh);this.rh();
+    const qs=new URLSearchParams(location.search).get('screen');
+    this.go(qs||this.state.screen,true);
+  }
+  componentWillUnmount(){removeEventListener('keydown',this.kh);removeEventListener('resize',this.rh);clearInterval(this.t)}
+  beep(f){if(!this.state.sound||this.props.frozen)return;try{const a=this.ac||(this.ac=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.value=.03;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.05)}catch(e){}}
+  go(s,silent){
+    if(this.props.frozen)return;
+    clearInterval(this.t);this.setState({screen:s});if(!silent)this.beep(s==='recovered'?880:520);
+    if(s==='boot'){this.setState({boot:0});this.t=setInterval(()=>{const b=this.state.boot+1;if(b>BOOT.length+3)return this.go('error',true);this.setState({boot:b});if(b<=BOOT.length)this.beep(220)},420)}
+    if(s==='defrag'){this.setState({k:0});this.t=setInterval(()=>{const k=this.state.k+2;if(k>=N)return this.go('recovered');this.setState({k});if(k%24===0)this.beep(330)},45)}
+  }
+  key(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase(),s=this.state.screen;
+    if(k==='h')return this.go('home');
+    if(k==='s')return this.setState(st=>({sound:!st.sound}));
+    if(s==='boot'&&(k==='escape'||k==='enter'))return this.go('error');
+    if(s==='error'&&k==='d')return this.go('defrag');
+    if(s==='error'&&k==='b')return this.go('home');
+    if(s==='defrag'&&k==='escape')return this.go('error');
+    if(s==='recovered'&&k==='enter')return location.href='Archive.dc.html';
+    if(s==='home'&&k==='1')return location.href='Archive.dc.html';
+    if(s==='home'&&k==='2')return location.href='About.dc.html';
+  }
+  cells(tgt,k){
+    const r=rng(4041);for(let i=0;i<5;i++)r();
+    const base=[];for(let i=0;i<N;i++){const x=r();base.push(x<.32?1:x<.42?2:0)}
+    const used=Math.min(base.filter(Boolean).length,tgt-2);
+    const orig=[];while(orig.length<8){const i=Math.floor(r()*N);if(orig.includes(i)||(i>=tgt-2&&i<tgt+10))continue;orig.push(i)}
+    const lt={};let placed=0;
+    for(let i=0;i<8;i++){const t=tgt+i,p=k>0&&(t<k||orig[i]<k);if(p)placed++;lt[p?t:orig[i]]={ch:WORD[i],p}}
+    const out=[];
+    for(let j=0;j<N;j++){
+      const L=lt[j];
+      if(L){out.push({ch:L.ch,bg:L.p?GRN:AMB,b:'2px solid '+(L.p?GRN:AMB)});continue}
+      if(k>0&&j===k&&k<N){out.push({ch:'',bg:BG,b:'2px solid '+AMB});continue}
+      const v=j<k?(j<used?1:0):base[j];
+      out.push(v===1?{ch:'',bg:USED,b:'1px solid '+USED}:v===2?{ch:'',bg:RED,b:'1px solid '+RED}:{ch:'',bg:'transparent',b:'1px solid '+GRY});
+    }
+    return {out,placed};
+  }
+  renderVals(){
+    const fz=!!this.props.frozen,sc=fz?(this.props.screen||'error'):this.state.screen;
+    const mob=this.props.mobile!=null?!!this.props.mobile:this.state.w<700;
+    const tgt=mob?122:128;
+    const k=sc==='defrag'?(fz?tgt+4:this.state.k):sc==='recovered'?N:0;
+    const {out,placed}=this.cells(tgt,k);
+    const pct=Math.round(k/N*100);
+    const nb=fz?BOOT.length:Math.min(this.state.boot,BOOT.length);
+    const legend=[{bg:USED,b:'1px solid '+USED,t:'Used'},{bg:'transparent',b:'1px solid '+GRY,t:'Free'},{bg:RED,b:'1px solid '+RED,t:'Fragmented'},{bg:AMB,b:'2px solid '+AMB,t:'Page fragment'}];
+    if(sc!=='error')legend.push({bg:GRN,b:'2px solid '+GRN,t:'Recovered'});
+    const go=s=>()=>this.go(s);
+    return {
+      isBoot:sc==='boot',isError:sc==='error',isDefrag:sc==='defrag',isRec:sc==='recovered',isHome:sc==='home',
+      showGrid:['error','defrag','recovered'].includes(sc),
+      cols:`repeat(${mob?12:24},minmax(0,1fr))`,cellFont:mob?'18px':'26px',cells:out,legend,
+      pct,pctW:pct+'%',cluster:k,moveLine:`READING CLUSTER ${k} · ${placed} OF 8 FRAGMENTS PLACED`,
+      bootLines:BOOT.slice(0,nb).map(([t,s])=>({t,s,c:s==='OK'?GRN:RED})),
+      status:STATUS[sc],soundOn:this.state.sound,soundLabel:this.state.sound?'SOUND ON':'MUTED',
+      minH:this.props.minHeight||'100vh',
+      goHome:e=>{e&&e.preventDefault&&e.preventDefault();this.go('home')},goDefrag:go('defrag'),openArchive:()=>{if(!fz)location.href='Archive.dc.html'},goBack:go('home'),goError:go('error'),
+      toggleSound:()=>this.setState(st=>({sound:!st.sound}))
+    };
+  }
+}
+</script>
+</body>
+</html>

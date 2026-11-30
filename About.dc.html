@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/styles.css">
+<script src="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+body{margin:0;background:#1a1a16}
+a{color:#ffcf7b}a:hover{color:#9dff7a}
+@keyframes dfblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
+</helmet>
+<div style="container-type:inline-size;width:100%">
+<div style="min-height:{{ minH }};display:flex;flex-direction:column;background:#1a1a16;color:#ffcf7b;font-family:'VT323',ui-monospace,monospace;font-size:clamp(21px,1.75cqw,26px);line-height:1.25;text-shadow:0 0 6px rgba(255,207,123,.28);box-sizing:border-box;border:2px solid #666258">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px clamp(14px,3.3cqw,48px);border-bottom:2px solid #666258">
+  <div style="flex:1 1 auto;font-size:1.5em;letter-spacing:.04em">DEFRAG.404</div>
+  <a href="Defrag.dc.html?screen=home" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;background:#ffcf7b;color:#1a1a16;border:2px solid #ffcf7b;font-size:1.1em;text-decoration:none;text-shadow:none;box-sizing:border-box" style-hover="background:#1a1a16;color:#ffcf7b"><span style="background:#1a1a16;color:#ffcf7b;padding:0 6px">[H]</span>Home</a>
+</header>
+
+<main style="flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:36px 56px;padding:clamp(20px,3.3cqw,48px) clamp(14px,3.3cqw,48px)">
+<section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+  <div style="font-size:clamp(30px,3.6cqw,56px);line-height:1.05">C:\&gt; TYPE ABOUT.TXT</div>
+  <div style="border-top:2px solid #ffcf7b;border-bottom:2px solid #ffcf7b;padding:12px 0;display:flex;flex-direction:column">
+    <sc-for list="{{ lines }}" as="l" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:3ch minmax(0,1fr);gap:16px;min-height:1.25em">
+        <span style="color:#8f8a7c;text-align:right">{{ l.n }}</span>
+        <span style="overflow-wrap:anywhere;text-wrap:pretty">{{ l.t }}</span>
+      </div>
+    </sc-for>
+    <div style="display:grid;grid-template-columns:3ch minmax(0,1fr);gap:16px">
+      <span></span><span><span style="display:inline-block;width:.6em;height:1em;background:#ffcf7b;vertical-align:-.15em;animation:dfblink 1s steps(1) infinite"></span></span>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;border-radius:0;font:inherit;cursor:pointer" style-hover="background:#ffcf7b;color:#1a1a16" style-focus="outline:2px solid #9dff7a;outline-offset:2px"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[R]</span>Replay</button>
+    <a href="Archive.dc.html" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px 0 10px;background:transparent;color:#ffcf7b;border:2px solid #ffcf7b;text-decoration:none;box-sizing:border-box" style-hover="background:#ffcf7b;color:#1a1a16"><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[A]</span>Archive</a>
+  </div>
+</section>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+  <div style="border-bottom:2px solid #666258;padding-bottom:8px">KEYBOARD</div>
+  <sc-for list="{{ keys }}" as="k" hint-placeholder-count="6">
+    <div style="display:grid;grid-template-columns:7ch minmax(0,1fr);gap:16px;padding-bottom:10px;border-bottom:2px solid #2c2b26">
+      <span><span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">{{ k.k }}</span></span><span>{{ k.t }}</span>
+    </div>
+  </sc-for>
+</aside>
+</main>
+
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px clamp(14px,3.3cqw,48px);border-top:2px solid #666258;font-size:.9em">
+  <span>{{ status }}</span>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TXT=['DEFRAG.404 — A SMALL WEBSITE THAT','LOOKS LIKE AN OLD COMPUTER.','','WHEN A PAGE GOES MISSING, THE SITE','RUNS A DISK DEFRAG AND REASSEMBLES','THE PIECES INTO THE RIGHT ADDRESS.','','EVERYTHING WORKS FROM THE KEYBOARD.','SHORTCUT LETTERS ARE SHOWN ON EVERY','BUTTON. HOME IS ALWAYS ONE KEY AWAY.'];
+const KEYS=[['[H]','Home'],['[A]','Archive'],['[R]','Replay this file'],['[D]','Defragment (on 404)'],['[S]','Sound on / off'],['[Esc]','Cancel / skip']];
+class Component extends DCLogic{
+  state={n:0};
+  componentDidMount(){if(this.props.frozen)return;this.kh=e=>{const k=e.key.toLowerCase();if(k==='r')this.play();if(k==='a')location.href='Archive.dc.html';if(k==='h')location.href='Defrag.dc.html?screen=home'};addEventListener('keydown',this.kh);this.play()}
+  componentWillUnmount(){removeEventListener('keydown',this.kh);clearInterval(this.t)}
+  play(){clearInterval(this.t);this.setState({n:0});this.t=setInterval(()=>{if(this.state.n>=TXT.length)return clearInterval(this.t);this.setState(s=>({n:s.n+1}))},160)}
+  renderVals(){
+    const n=this.props.frozen?TXT.length:this.state.n;
+    return {lines:TXT.slice(0,n).map((t,i)=>({n:String(i+1).padStart(2,'0'),t})),keys:KEYS.map(([k,t])=>({k,t})),
+      replay:()=>this.play(),status:`ABOUT.TXT · ${TXT.length} LINES · READ ONLY`,minH:this.props.minHeight||'100vh'};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · File not found · DEFRAG.404</title>
+<meta name="description" content="This page has been moved or deleted, but its pieces are still on the disk. Defragment to rebuild it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070706">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/defrag.css">
+<script>(function(){var h=document.documentElement;if('noModule' in HTMLScriptElement.prototype){h.className='js'}try{if(!sessionStorage.getItem('defrag404:intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>=700){h.classList.add('is-intro')}}catch(e){}})()</script>
+<script type="module" src="/assets/js/notfound.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="room">
+<div class="scene">
+  <div class="desk" aria-hidden="true"></div>
+  <div class="props" aria-hidden="true"><div class="kb"></div><div class="floppy"></div><div class="mug"></div></div>
+
+  <div class="monitor">
+    <div class="bezel">
+      <div class="crt">
+        <div class="screen">
+
+          <header class="menubar">
+            <a class="menubar__logo" href="/" aria-label="DEFRAG.404 home"><span class="disk-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>DEFRAG.404</a>
+            <nav class="tabs" aria-label="Main">
+              <a class="tab" href="/"><span class="hk">H</span>ome</a>
+              <a class="tab" href="/archive"><span class="hk">A</span>rchive</a>
+              <a class="tab" href="/about"><span class="hk">I</span>nfo</a>
+            </nav>
+            <div class="menubar__right needs-js">
+              <button class="toggle" type="button" data-music aria-pressed="false" aria-keyshortcuts="M" title="Music [M]"><canvas class="viz" width="28" height="16" aria-hidden="true"></canvas><span class="toggle__label">Music</span><span class="toggle__state lbl-state" aria-hidden="true">OFF</span></button>
+              <button class="toggle" type="button" data-sound aria-pressed="false" aria-keyshortcuts="S" title="Sound effects [S]"><span class="toggle__label">SFX</span><span class="toggle__state lbl-state" aria-hidden="true">OFF</span></button>
+              <span class="clock js-clock" aria-hidden="true">--:--</span>
+            </div>
+          </header>
+
+          <div class="pathbar"><span class="pathbar__text js-pathbar">C:\&gt; TYPE PAGE.HTM · <span class="t-bad">NOT FOUND</span></span></div>
+
+          <div class="viewport" id="viewport">
+            <main id="main" class="split" tabindex="-1">
+
+              <section class="nc nc--hot status-panel" aria-label="Status">
+                <span class="nc__title">STATUS</span>
+
+                <!-- ERROR (also the no-JavaScript fallback) -->
+                <div class="pane is-active" data-screen="error">
+                  <p class="tag tag--bad">ERROR 404</p>
+                  <h1 class="h1" id="errTitle" tabindex="-1"><span class="js-dospath">C:\PAGE.HTM</span><br><span class="t-bad">— FILE NOT FOUND</span></h1>
+                  <p class="lede">This page has been moved or deleted, but its pieces are still on the disk.</p>
+                  <p class="note">The address <code class="js-rawpath">you typed</code> doesn't exist on this site. Defragment the drive to rebuild the closest page, or head home.</p>
+                  <div class="stack">
+                    <button class="btn btn--primary needs-js" type="button" data-act="defrag"><span class="chip">[D]</span>Defragment</button>
+                    <a class="btn" href="/"><span class="chip">[H]</span>Home</a>
+                    <a class="btn needs-js" href="/" data-act="back"><span class="chip">[B]</span><span class="js-backlabel">Back</span></a>
+                  </div>
+                </div>
+
+                <!-- DEFRAG -->
+                <div class="pane" data-screen="defrag">
+                  <p class="tag tag--line">DEFRAGMENTING DRIVE C:</p>
+                  <h2 class="h1" tabindex="-1">Reassembling <span class="js-file">PAGE.HTM</span></h2>
+                  <div class="progress">
+                    <div class="progress__bar" role="progressbar" aria-label="Defrag progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress__fill js-fill"></span></div>
+                    <div class="progress__meta"><span><span class="js-pct">0</span>% COMPLETE</span><span>CLUSTER <span class="js-cluster">0</span>/240</span></div>
+                  </div>
+                  <p class="moveline">&gt; <span class="js-moveline">READING CLUSTER 0</span> <span class="cursor"></span></p>
+                  <div class="stack"><button class="btn" type="button" data-act="cancel"><span class="chip">[Esc]</span>Cancel</button></div>
+                </div>
+
+                <!-- RECOVERED -->
+                <div class="pane" data-screen="recovered">
+                  <p class="tag tag--ok">DEFRAG COMPLETE</p>
+                  <h2 class="hero js-hero" tabindex="-1">/ARCHIVE</h2>
+                  <p class="lede js-recmsg">The page you were looking for now lives in the archive.</p>
+                  <a class="btn btn--ok js-open" href="/archive"><span class="chip">[Enter]</span><span class="js-openlabel">Open /archive</span></a>
+                  <div class="row"><button class="btn btn--sm" type="button" data-act="replay"><span class="chip">[R]</span>Run defrag again</button></div>
+                  <div>
+                    <p class="t-label" style="margin:0 0 6px">OTHER PAGES</p>
+                    <ul class="rows js-others"></ul>
+                  </div>
+                </div>
+
+                <div class="secret" id="secret" hidden role="region" aria-labelledby="secretTitle">
+                  <div class="secret__head"><span id="secretTitle">HIDDEN FILE · LOSTFND.LOG</span><span class="js-secret-cluster"></span></div>
+                  <div class="secret__body">
+                    <p class="lede" style="max-width:none">This sector couldn't be moved. The disk keeps a note of every page that went missing on this machine:</p>
+                    <ul class="secret__list" id="secretList"></ul>
+                    <p class="note js-secret-count" style="max-width:none"></p>
+                    <div class="row">
+                      <button class="btn btn--sm" type="button" data-act="close-secret"><span class="chip">[Esc]</span>Close</button>
+                      <a class="btn btn--sm" href="/archive#lostfnd"><span class="chip">[A]</span>Open in archive</a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="nc disk-panel needs-js" aria-label="Drive C:">
+                <span class="nc__title">DRIVE C:</span>
+                <div class="drive">
+                  <div class="js-hdd"></div>
+                  <dl class="readout" aria-hidden="true">
+                    <dt>STATUS</dt><dd class="js-r-status">IDLE</dd>
+                    <dt>TRACK</dt><dd class="js-r-track">00</dd>
+                    <dt>SECTOR</dt><dd class="js-r-sector">0x000</dd>
+                    <dt>SPINDLE</dt><dd class="js-r-rpm">0 RPM</dd>
+                    <dt>FRAGMENTS</dt><dd class="js-r-frags">--</dd>
+                  </dl>
+                </div>
+                <div class="disk-wrap">
+                  <div class="disk" id="disk" role="img" aria-label="Disk map"></div>
+                  <ul class="legend" aria-hidden="true">
+                    <li><span class="sw sw--used"></span>Used</li>
+                    <li><span class="sw"></span>Free</li>
+                    <li><span class="sw sw--bad"></span>Fragmented</li>
+                    <li><span class="sw sw--frag"></span>Page fragment</li>
+                    <li class="js-legend-ok" hidden><span class="sw sw--ok"></span>Recovered</li>
+                  </ul>
+                </div>
+              </section>
+
+            </main>
+          </div>
+
+          <nav class="fbar" aria-label="Shortcuts">
+            <a class="fkey" href="/"><kbd>H</kbd><span>Home</span></a>
+            <a class="fkey" href="/archive"><kbd>A</kbd><span>Archive</span></a>
+            <a class="fkey" href="/about"><kbd>I</kbd><span>Info</span></a>
+            <button class="fkey needs-js" type="button" data-act="defrag"><kbd>D</kbd><span>Defrag</span></button>
+            <button class="fkey fkey--wide needs-js" type="button" data-music aria-pressed="false"><kbd>M</kbd><span>Music</span></button>
+            <button class="fkey fkey--wide needs-js" type="button" data-sound aria-pressed="false"><kbd>S</kbd><span>Sound</span></button>
+            <button class="fkey needs-js" type="button" data-help><kbd>?</kbd><span>Keys</span></button>
+          </nav>
+
+          <!-- Full-screen BIOS boot -->
+          <section class="bios pane" data-screen="boot" aria-label="Startup">
+            <div class="bios__top">
+              <div class="bios__brand"><strong>DEFRAG BIOS v1.04</strong><span class="t-label">COPYRIGHT (C) 1991 · 40 MB FIXED DISK</span></div>
+              <div class="bios__logo js-bios-logo" aria-hidden="true"></div>
+            </div>
+            <ol class="boot" id="bootLog" aria-label="Startup log"></ol>
+            <p style="margin:0">C:\&gt; <span class="cursor"></span></p>
+            <div class="bios__foot"><span>PRESS <span class="kbd">ESC</span> TO SKIP</span><span>DEFRAG.404</span></div>
+          </section>
+
+        </div>
+        <div class="glass" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="chin" aria-hidden="true">
+      <span class="chin__badge">DEFRAG<b>404</b></span>
+      <span class="chin__model">VGA COLOUR MONITOR · MODEL 404</span>
+      <span class="chin__vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="chin__led"><i class="led led--hdd"></i>HDD</span>
+      <span class="chin__led"><i class="led led--pwr"></i>PWR</span>
+      <span class="chin__power"></span>
+    </div>
+  </div>
+</div>
+</div>
+<p class="sr-only" aria-live="polite" id="announcer"></p>
+</body>
+</html>

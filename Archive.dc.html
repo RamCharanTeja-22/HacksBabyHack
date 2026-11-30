@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/styles.css">
+<script src="_ds/modernist-38aae636-ec6b-408a-8585-6f5a467aa56c/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+body{margin:0;background:#1a1a16}
+a{color:#ffcf7b}a:hover{color:#9dff7a}
+@keyframes dfblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+input::placeholder{color:#8f8a7c}
+</style>
+</helmet>
+<div style="container-type:inline-size;width:100%">
+<div style="min-height:{{ minH }};display:flex;flex-direction:column;background:#1a1a16;color:#ffcf7b;font-family:'VT323',ui-monospace,monospace;font-size:clamp(21px,1.75cqw,26px);line-height:1.25;text-shadow:0 0 6px rgba(255,207,123,.28);box-sizing:border-box;border:2px solid #666258">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px clamp(14px,3.3cqw,48px);border-bottom:2px solid #666258">
+  <div style="flex:1 1 auto;font-size:1.5em;letter-spacing:.04em">DEFRAG.404</div>
+  <a href="Defrag.dc.html?screen=home" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;background:#ffcf7b;color:#1a1a16;border:2px solid #ffcf7b;font-size:1.1em;text-decoration:none;text-shadow:none;box-sizing:border-box" style-hover="background:#1a1a16;color:#ffcf7b"><span style="background:#1a1a16;color:#ffcf7b;padding:0 6px">[H]</span>Home</a>
+</header>
+
+<main style="flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:36px 56px;padding:clamp(20px,3.3cqw,48px) clamp(14px,3.3cqw,48px)">
+<section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+  <div style="font-size:clamp(30px,3.6cqw,56px);line-height:1.05">C:\ARCHIVE</div>
+  <label style="display:flex;align-items:center;gap:12px;border:2px solid #ffcf7b;min-height:52px;padding:0 10px">
+    <span style="background:#ffcf7b;color:#1a1a16;padding:0 6px;text-shadow:none">[/]</span>
+    <input ref="{{ inputRef }}" value="{{ q }}" onChange="{{ onQ }}" placeholder="Filter files" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ffcf7b;font:inherit;text-shadow:inherit;text-transform:uppercase">
+  </label>
+  <div role="listbox" style="display:flex;flex-direction:column;border-top:2px solid #ffcf7b">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;padding:6px 12px;border-bottom:2px solid #666258;color:#c9bfa6">
+      <span>NAME</span><span>SIZE</span><span>DATE</span>
+    </div>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+      <button onClick="{{ r.pick }}" onDoubleClick="{{ r.open }}" style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;min-height:56px;padding:6px 12px;background:{{ r.bg }};color:{{ r.fg }};border:0;border-bottom:2px solid #666258;border-radius:0;font:inherit;text-align:left;cursor:pointer;text-shadow:none">
+        <span style="overflow-wrap:anywhere">{{ r.name }}</span><span>{{ r.size }}</span><span>{{ r.date }}</span>
+      </button>
+    </sc-for>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:16px 12px;border-bottom:2px solid #666258">NO FILES MATCH "{{ q }}" <span style="display:inline-block;width:.6em;height:1em;background:#ffcf7b;vertical-align:-.15em;animation:dfblink 1s steps(1) infinite"></span></div>
+    </sc-if>
+  </div>
+  <div style="color:#c9bfa6">[↑][↓] Select · [Enter] Open · [Esc] Clear filter</div>
+</section>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+  <div style="border-bottom:2px solid #666258;padding-bottom:8px">PROPERTIES</div>
+  <div style="font-size:1.6em;line-height:1.05;color:{{ sel.fg }};overflow-wrap:anywhere">{{ sel.name }}</div>
+  <sc-if value="{{ sel.rec }}" hint-placeholder-val="{{ false }}">
+    <div style="align-self:flex-start;background:#9dff7a;color:#1a1a16;padding:2px 10px;text-shadow:none">RECOVERED FROM C:\DEEP\LOST</div>
+  </sc-if>
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px">
+    <span style="color:#c9bfa6">TYPE</span><span>{{ sel.type }}</span>
+    <span style="color:#c9bfa6">SIZE</span><span>{{ sel.size }} BYTES</span>
+    <span style="color:#c9bfa6">DATE</span><span>{{ sel.date }}</span>
+    <span style="color:#c9bfa6">PATH</span><span style="overflow-wrap:anywhere">{{ sel.path }}</span>
+  </div>
+  <a href="{{ sel.path }}" onClick="{{ openSel }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 10px;background:#ffcf7b;color:#1a1a16;border:2px solid #ffcf7b;font-size:1.1em;text-decoration:none;text-shadow:none;box-sizing:border-box" style-hover="background:#1a1a16;color:#ffcf7b"><span style="background:#1a1a16;color:#ffcf7b;padding:0 6px">[Enter]</span>Open</a>
+</aside>
+</main>
+
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px clamp(14px,3.3cqw,48px);border-top:2px solid #666258;font-size:.9em">
+  <span>{{ status }}</span>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const FILES=[
+  {name:'PAGE.HTM',type:'HTML PAGE',size:'4,096',date:'11-30-26',path:'/archive/page',rec:true},
+  {name:'1991',type:'<DIR>',size:'—',date:'12-31-91',path:'/archive/1991'},
+  {name:'1992',type:'<DIR>',size:'—',date:'12-31-92',path:'/archive/1992'},
+  {name:'NOTES.TXT',type:'TEXT',size:'2,310',date:'03-14-92',path:'/archive/notes'},
+  {name:'PROJECTS.HTM',type:'HTML PAGE',size:'8,192',date:'07-02-92',path:'/archive/projects'},
+  {name:'README.TXT',type:'TEXT',size:'1,024',date:'01-01-91',path:'/archive/readme'}
+];
+class Component extends DCLogic{
+  state={q:'',sel:0};
+  inputRef=React.createRef();
+  componentDidMount(){if(this.props.frozen)return;this.kh=e=>this.key(e);addEventListener('keydown',this.kh)}
+  componentWillUnmount(){removeEventListener('keydown',this.kh)}
+  list(){const q=this.state.q.trim().toUpperCase();return q?FILES.filter(f=>f.name.includes(q)||f.path.toUpperCase().includes(q)):FILES}
+  open(f){if(f)console.log('open',f.path)}
+  key(e){
+    const inInput=document.activeElement===this.inputRef.current,L=this.list(),k=e.key;
+    if(k==='/'&&!inInput){e.preventDefault();return this.inputRef.current&&this.inputRef.current.focus()}
+    if(k==='Escape'){this.setState({q:'',sel:0});return this.inputRef.current&&this.inputRef.current.blur()}
+    if(k==='ArrowDown'){e.preventDefault();return this.setState(s=>({sel:Math.min(s.sel+1,L.length-1)}))}
+    if(k==='ArrowUp'){e.preventDefault();return this.setState(s=>({sel:Math.max(s.sel-1,0)}))}
+    if(k==='Enter')return this.open(L[this.state.sel]);
+    if(!inInput&&(k==='h'||k==='H'))location.href='Defrag.dc.html?screen=home';
+  }
+  renderVals(){
+    const L=this.list(),i=Math.min(this.state.sel,Math.max(L.length-1,0)),cur=L[i];
+    const rows=L.map((f,j)=>{const on=j===i;return {...f,bg:on?(f.rec?'#9dff7a':'#ffcf7b'):'transparent',fg:on?'#1a1a16':(f.rec?'#9dff7a':'#ffcf7b'),pick:()=>this.setState({sel:j}),open:()=>this.open(f)}});
+    const sel=cur?{...cur,fg:cur.rec?'#9dff7a':'#ffcf7b'}:{name:'—',type:'—',size:'0',date:'—',path:'',fg:'#ffcf7b',rec:false};
+    return {rows,sel,empty:!L.length,q:this.state.q,inputRef:this.inputRef,
+      onQ:e=>this.setState({q:e.target.value,sel:0}),
+      openSel:e=>{e.preventDefault();this.open(cur)},
+      status:`${L.length} FILE(S) · ${FILES.length} TOTAL · 0 FRAGMENTED`,
+      minH:this.props.minHeight||'100vh'};
+  }
+}
+</script>
+</body>
+</html>

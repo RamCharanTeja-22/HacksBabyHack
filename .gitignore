@@ -1,0 +1,24 @@
+# Design source files (kept locally, not part of the site)
+*.dc.html
+DEFRAG.404 Motion.html
+DESIGN.md
+support.js
+_ds/
+export/
+.thumbnail
+
+# Editor / tool folders
+.qodo/
+.vscode/
+.idea/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+.vercel/
+.netlify/
+.env
+.env.*
+node_modules/
