@@ -5,7 +5,7 @@
 
 import {
   $, $$, initShell, introDone, go, lostLog, timeStamp, reducedMotion,
-  isTyping, toggleSound, sound, shake, activity,
+  isTyping, toggleSound, sound, shake, activity, reboot,
 } from './core.js';
 
 /* ---------- Pixel title: DEFRAG.404 assembles itself from scattered pixels ---------- */
@@ -235,10 +235,17 @@ const HELP = [
   'DEFRAG     LOSE A PAGE, THEN WATCH IT COME BACK',
   'MUSIC      PLAY "LOST SECTORS"',
   'SOUND      SOUND EFFECTS ON OR OFF',
+  'REBOOT     RESTART THE COMPUTER (REPLAYS THE INTRO)',
   'VER  DATE  TIME  CLS  WHOAMI',
   '/ANY/PATH  GO TO ANY ADDRESS',
 ];
 const ROUTES = { archive: '/archive', about: '/about', 'about.txt': '/about', home: '/', '\\': '/', '/': '/', '..': '/' };
+
+/* TMP\NOTES.TXT → /tmp/notes.txt */
+function toWebPath(p) {
+  const clean = p.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return '/' + clean.split('/').filter(Boolean).map((x) => encodeURIComponent(x)).join('/');
+}
 
 function undelete() {
   const list = lostLog.all();
@@ -256,6 +263,13 @@ function run(raw) {
   pastIdx = past.length;
   activity(120);
   if (line.startsWith('/')) { print(`OPENING ${line} ...`); go(line); return; }
+  const dos = line.match(/^(?:[a-z]:)?\\(.*)$/i);
+  if (dos) {
+    const path = toWebPath(dos[1]);
+    print(`OPENING ${path} ...`);
+    go(path);
+    return;
+  }
   const [cmdRaw, ...rest] = line.split(/\s+/);
   const cmd = cmdRaw.toLowerCase();
   const arg = rest.join(' ').toLowerCase();
@@ -269,7 +283,8 @@ function run(raw) {
       print('        3 FILE(S)   39,845,888 BYTES FREE');
       break;
     case 'cd': case 'chdir': case 'open': {
-      const target = ROUTES[arg] || (arg.startsWith('/') ? arg : null);
+      const a = arg.replace(/\\/g, '/');
+      const target = ROUTES[arg] || ROUTES[a.replace(/^\/+/, '')] || (a.startsWith('/') && a.length > 1 ? toWebPath(a) : null);
       if (target) go(target);
       else if (!arg) print('C:\\');
       else { print(`INVALID DIRECTORY - ${arg.toUpperCase()}`, 'err'); print(`IT ISN'T HERE. TRY IT ANYWAY: /${arg.replace(/[^a-z0-9-]/g, '')}`, 'dim'); }
@@ -294,6 +309,7 @@ function run(raw) {
       if ((arg === 'on' && !sound.on) || (arg === 'off' && sound.on) || !arg) toggleSound();
       print(sound.on ? 'SOUND ON' : 'SOUND OFF');
       break;
+    case 'reboot': case 'restart': case 'shutdown': print('RESTARTING ...'); reboot(); break;
     case 'ver': print('DEFRAG.404 DOS VERSION 4.04'); break;
     case 'date': print(`CURRENT DATE IS ${new Date().toDateString().toUpperCase()}`); break;
     case 'time': print(`CURRENT TIME IS ${new Date().toLocaleTimeString().toUpperCase()}`); break;
@@ -309,7 +325,11 @@ function run(raw) {
       break;
     case 'del': case 'rm': case 'deltree': print('ACCESS DENIED. NOTHING GETS DELETED HERE. ONLY LOST.', 'err'); break;
     case 'hello': case 'hi': print("HELLO. TYPE HELP IF YOU'RE LOST."); break;
-    default: print('BAD COMMAND OR FILE NAME', 'err');
+    default: {
+      print('BAD COMMAND OR FILE NAME', 'err');
+      const word = toWebPath(cmdRaw).slice(1);
+      print(`TYPE HELP FOR COMMANDS, OR /${word.toUpperCase()} TO OPEN IT AS AN ADDRESS.`, 'dim');
+    }
   }
 }
 

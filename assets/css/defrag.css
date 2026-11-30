@@ -187,10 +187,20 @@ button { font: inherit; color: inherit; }
 .led--hdd.is-on { background: #ffb547; box-shadow: 0 0 6px #ffb547, 0 0 14px rgba(255, 181, 71, .5); }
 .chin__led { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #1f1d18; text-shadow: 0 1px 0 rgba(255, 240, 210, .08); }
 .chin__power {
-  width: 34px; height: 18px; border-radius: 4px;
-  background: linear-gradient(180deg, #2f2c25, #24211b);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 210, .1), 0 1px 0 rgba(0, 0, 0, .5);
+  width: 40px; height: 24px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;
+  background: linear-gradient(180deg, #34312a, #24211b);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, .12), 0 2px 0 rgba(0, 0, 0, .55);
+  position: relative;
+  transition: transform .06s, box-shadow .06s;
 }
+.chin__power::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 2px solid #6d675a; border-top-color: transparent;
+}
+.chin__power:hover::after { border-color: var(--ok); border-top-color: transparent; }
+.chin__power:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 240, 210, .08), 0 0 0 rgba(0, 0, 0, .55); }
+.chin__power:focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
 
 /* The glass: scanlines, curvature shading, reflection, rolling refresh band */
 .glass {

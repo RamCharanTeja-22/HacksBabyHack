@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/defrag.css">
-<script>(function(){var h=document.documentElement;if('noModule' in HTMLScriptElement.prototype){h.className='js'}try{if(!sessionStorage.getItem('defrag404:intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>=700){h.classList.add('is-intro')}}catch(e){}})()</script>
+<script>(function(){var h=document.documentElement;if('noModule' in HTMLScriptElement.prototype){h.className='js'}try{if((/[?&]intro\b/.test(location.search)||!sessionStorage.getItem('defrag404:intro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>=700){h.classList.add('is-intro')}}catch(e){}})()</script>
 <script type="module" src="/assets/js/archive.js"></script>
 </head>
 <body>
@@ -92,13 +92,13 @@
         <div class="glass" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="chin" aria-hidden="true">
-      <span class="chin__badge">DEFRAG<b>404</b></span>
-      <span class="chin__model">VGA COLOUR MONITOR · MODEL 404</span>
-      <span class="chin__vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="chin__led"><i class="led led--hdd"></i>HDD</span>
-      <span class="chin__led"><i class="led led--pwr"></i>PWR</span>
-      <span class="chin__power"></span>
+    <div class="chin">
+      <span aria-hidden="true" class="chin__badge">DEFRAG<b>404</b></span>
+      <span aria-hidden="true" class="chin__model">VGA COLOUR MONITOR · MODEL 404</span>
+      <span aria-hidden="true" class="chin__vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span aria-hidden="true" class="chin__led"><i class="led led--hdd"></i>HDD</span>
+      <span aria-hidden="true" class="chin__led"><i class="led led--pwr"></i>PWR</span>
+      <button class="chin__power" type="button" data-power aria-keyshortcuts="P" aria-label="Power button: restart the computer and replay the intro" title="Restart [P]"></button>
     </div>
   </div>
 </div>

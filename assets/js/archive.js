@@ -88,6 +88,7 @@ const FILES = [
       '[L]      LOSE A PAGE ON PURPOSE',
       '[M]      MUSIC ON / OFF (OFF UNTIL YOU TURN IT ON)',
       '[S]      SOUND EFFECTS ON / OFF',
+      '[P]      POWER: RESTART AND REPLAY THE INTRO',
       '[?]      ALL KEYS',
       '[D]      DEFRAGMENT (ON A MISSING PAGE)',
       '[B]      BACK',

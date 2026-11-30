@@ -44,6 +44,7 @@ Smaller things:
 - The home page has a working command prompt (`HELP`, `DIR`, `CD`, `TYPE`, `UNDELETE`, `DEFRAG`, `VER` and a few others).
 - **M** plays "Lost Sectors", a short chiptune loop written for the site. It keeps playing as you move between pages.
 - After 75 seconds without input, a screensaver starts on the monitor.
+- The power button on the monitor (or **P**, or `REBOOT` in the prompt) restarts the machine and replays the opening cinematic. Adding `?intro` to any address plays it too.
 - After the first visit, a service worker lets the site work offline.
 
 ## Stack

@@ -153,6 +153,22 @@ export function go(href) {
   setTimeout(() => { location.href = href; }, 230);
 }
 
+/* Power-cycle: the picture collapses, the LEDs go dark, and the page
+   reloads with the room intro and the BIOS boot armed again. */
+export function reboot() {
+  if (leaving) return;
+  leaving = true;
+  session.remove('intro');
+  session.remove('booted');
+  session.set('navGesture', Date.now());
+  if (musicMod && musicMod.music.playing) musicMod.music.duck();
+  sound.beep(120, 0.3, 0.04, 'sawtooth');
+  const c = crt();
+  if (c) { c.classList.remove('is-on', 'is-shake'); c.classList.add('is-off'); }
+  $$('.led').forEach((l) => l.classList.remove('is-on'));
+  setTimeout(() => location.reload(), reducedMotion() ? 0 : 700);
+}
+
 export function shake() {
   if (reducedMotion()) return;
   const c = crt();
@@ -310,6 +326,7 @@ export function openHelp() {
         <li><span><span class="kbd">[L]</span></span><span>Lose a page on purpose</span></li>
         <li><span><span class="kbd">[M]</span></span><span>Music on / off</span></li>
         <li><span><span class="kbd">[S]</span></span><span>Sound effects on / off</span></li>
+        <li><span><span class="kbd">[P]</span></span><span>Power button: restart and replay the intro</span></li>
         <li><span><span class="kbd">[Esc]</span></span><span>Skip · cancel · close</span></li>
       </ul>
       <div class="row"><button class="btn btn--primary btn--sm" type="button" data-close><span class="chip">[Esc]</span>Close</button></div>
@@ -441,6 +458,7 @@ export function initShell({ onKey } = {}) {
   $$('[data-sound]').forEach((b) => b.addEventListener('click', toggleSound));
   $$('[data-music]').forEach((b) => b.addEventListener('click', toggleMusic));
   $$('[data-help]').forEach((b) => b.addEventListener('click', openHelp));
+  $$('[data-power]').forEach((b) => b.addEventListener('click', reboot));
 
   $$('.viz').forEach((cv) => paintBars(cv.getContext('2d'), cv.width, cv.height, null));
 
@@ -483,6 +501,7 @@ export function initShell({ onKey } = {}) {
     } else if (k === 's') { e.preventDefault(); toggleSound(); }
     else if (k === 'm') { e.preventDefault(); toggleMusic(); }
     else if (k === 'l') { e.preventDefault(); go('/deep/lost/page'); }
+    else if (k === 'p') { e.preventDefault(); reboot(); }
     else if (e.key === '?') { e.preventDefault(); openHelp(); }
   });
 

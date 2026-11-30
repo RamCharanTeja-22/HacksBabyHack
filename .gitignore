@@ -22,3 +22,6 @@ __pycache__/
 .env
 .env.*
 node_modules/
+
+# Submission extras (walkthrough video lives outside the site)
+submission/
